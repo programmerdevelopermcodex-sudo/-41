@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقارير - تطبيق المحاسبة</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/reports.css">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1>📊 المحاسبة</h1>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="nav-link">📈 لوحة التحكم</a></li>
+                <li><a href="transactions.html" class="nav-link">💳 المعاملات</a></li>
+                <li><a href="reports.html" class="nav-link active">📄 التقارير</a></li>
+                <li><a href="settings.html" class="nav-link">⚙️ الإعدادات</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn btn-logout" onclick="logoutUser()">تسجيل الخروج</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>التقارير المالية</h2>
+            </header>
+
+            <div class="reports-container">
+                <!-- Report Selector -->
+                <section class="report-controls">
+                    <div class="control-group">
+                        <label for="reportType">نوع التقرير</label>
+                        <select id="reportType" onchange="generateReport()">
+                            <option value="monthly">تقرير شهري</option>
+                            <option value="yearly">تقرير سنوي</option>
+                            <option value="custom">نطاق مخصص</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group" id="monthYearGroup">
+                        <label for="reportMonth">الشهر/السنة</label>
+                        <input type="month" id="reportMonth" onchange="generateReport()">
+                    </div>
+
+                    <div class="control-group" id="dateRangeGroup" style="display: none;">
+                        <label for="startDate">من التاريخ</label>
+                        <input type="date" id="startDate" onchange="generateReport()">
+                        <label for="endDate">إلى التاريخ</label>
+                        <input type="date" id="endDate" onchange="generateReport()">
+                    </div>
+
+                    <div class="export-buttons">
+                        <button class="btn btn-secondary" onclick="exportToPDF()">📥 تنزيل PDF</button>
+                        <button class="btn btn-secondary" onclick="exportToExcel()">📊 تنزيل Excel</button>
+                    </div>
+                </section>
+
+                <!-- Report Content -->
+                <section id="reportContent" class="report-content">
+                    <div class="report-header">
+                        <h2>التقرير المالي</h2>
+                        <p id="reportPeriod"></p>
+                    </div>
+
+                    <div class="report-summary">
+                        <div class="summary-item">
+                            <label>إجمالي الدخل</label>
+                            <p id="reportTotalIncome">0 ريال</p>
+                        </div>
+                        <div class="summary-item">
+                            <label>إجمالي المصروفات</label>
+                            <p id="reportTotalExpenses">0 ريال</p>
+                        </div>
+                        <div class="summary-item">
+                            <label>الربح الصافي</label>
+                            <p id="reportNetProfit">0 ريال</p>
+                        </div>
+                        <div class="summary-item">
+                            <label>نسبة الادخار</label>
+                            <p id="reportSavingsRate">0%</p>
+                        </div>
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="report-charts">
+                        <div class="chart-container">
+                            <h3>توزيع المصروفات</h3>
+                            <canvas id="reportExpenseChart"></canvas>
+                        </div>
+
+                        <div class="chart-container">
+                            <h3>توزيع الدخل</h3>
+                            <canvas id="reportIncomeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Breakdown -->
+                    <div class="detailed-breakdown">
+                        <h3>التفاصيل الكاملة</h3>
+                        
+                        <div class="breakdown-section">
+                            <h4>📥 مصادر الدخل</h4>
+                            <table class="breakdown-table">
+                                <thead>
+                                    <tr>
+                                        <th>الفئة</th>
+                                        <th>المبلغ</th>
+                                        <th>النسبة المئوية</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="incomeBreakdown">
+                                    <tr>
+                                        <td colspan="3" class="empty-state">لا توجد بيانات</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="breakdown-section">
+                            <h4>📤 المصروفات</h4>
+                            <table class="breakdown-table">
+                                <thead>
+                                    <tr>
+                                        <th>الفئة</th>
+                                        <th>المبلغ</th>
+                                        <th>النسبة المئوية</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="expenseBreakdown">
+                                    <tr>
+                                        <td colspan="3" class="empty-state">لا توجد بيانات</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>

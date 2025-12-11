@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات - تطبيق المحاسبة</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1>📊 المحاسبة</h1>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="nav-link">📈 لوحة التحكم</a></li>
+                <li><a href="transactions.html" class="nav-link">💳 المعاملات</a></li>
+                <li><a href="reports.html" class="nav-link">📄 التقارير</a></li>
+                <li><a href="settings.html" class="nav-link active">⚙️ الإعدادات</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn btn-logout" onclick="logoutUser()">تسجيل الخروج</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>الإعدادات</h2>
+            </header>
+
+            <div class="settings-container">
+                <!-- Profile Settings -->
+                <section class="settings-section">
+                    <h3>🔤 معلومات الملف الشخصي</h3>
+                    <form class="settings-form" onsubmit="updateProfile(event)">
+                        <div class="form-group">
+                            <label for="profileName">الاسم</label>
+                            <input type="text" id="profileName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileEmail">البريد الإلكتروني</label>
+                            <input type="email" id="profileEmail" disabled>
+                        </div>
+                        <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                    </form>
+                </section>
+
+                <!-- Password Settings -->
+                <section class="settings-section">
+                    <h3>🔐 تغيير كلمة المرور</h3>
+                    <form class="settings-form" onsubmit="updatePassword(event)">
+                        <div class="form-group">
+                            <label for="currentPassword">كلمة المرور الحالية</label>
+                            <input type="password" id="currentPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">كلمة المرور الجديدة</label>
+                            <input type="password" id="newPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">تأكيد كلمة المرور الجديدة</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">تحديث كلمة المرور</button>
+                    </form>
+                </section>
+
+                <!-- Preferences -->
+                <section class="settings-section">
+                    <h3>⚙️ التفضيلات</h3>
+                    <form class="settings-form" onsubmit="updatePreferences(event)">
+                        <div class="form-group">
+                            <label for="currency">العملة</label>
+                            <select id="currency" required>
+                                <option value="SAR">ريال سعودي (SAR)</option>
+                                <option value="AED">درهم إماراتي (AED)</option>
+                                <option value="EGP">جنيه مصري (EGP)</option>
+                                <option value="USD">دولار أمريكي (USD)</option>
+                                <option value="EUR">يورو (EUR)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="timezone">المنطقة الزمنية</label>
+                            <select id="timezone" required>
+                                <option value="Asia/Riyadh">توقيت الرياض (UTC+3)</option>
+                                <option value="Asia/Dubai">توقيت دبي (UTC+4)</option>
+                                <option value="Africa/Cairo">توقيت القاهرة (UTC+2)</option>
+                                <option value="Asia/Baghdad">توقيت بغداد (UTC+3)</option>
+                                <option value="UTC">توقيت عالمي (UTC)</option>
+                            </select>
+                        </div>
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="darkModePreference">
+                            <label for="darkModePreference">تفعيل الوضع الليلي تلقائياً</label>
+                        </div>
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="notificationsEnabled">
+                            <label for="notificationsEnabled">تفعيل التنبيهات</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">حفظ التفضيلات</button>
+                    </form>
+                </section>
+
+                <!-- Account Actions -->
+                <section class="settings-section danger-section">
+                    <h3>⚠️ إجراءات الحساب</h3>
+                    <div class="action-group">
+                        <p>قم بتنزيل نسخة من بيانات حسابك</p>
+                        <button class="btn btn-secondary" onclick="downloadData()">📥 تنزيل البيانات</button>
+                    </div>
+                    <div class="action-group">
+                        <p style="color: #e74c3c;">حذف الحساب بشكل دائم</p>
+                        <button class="btn btn-danger" onclick="confirmDeleteAccount()">🗑️ حذف الحساب</button>
+                    </div>
+                </section>
+
+                <!-- About -->
+                <section class="settings-section">
+                    <h3>ℹ️ معلومات التطبيق</h3>
+                    <div class="info-content">
+                        <p><strong>الإصدار:</strong> 1.0.0</p>
+                        <p><strong>آخر تحديث:</strong> <span id="lastUpdate">ديسمبر 2024</span></p>
+                        <p>تطبيق محاسبة شامل لإدارة دخلك ومصروفاتك وتحليل أموالك</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Delete Account Confirmation Modal -->
+    <div id="deleteConfirmModal" class="modal">
+        <div class="modal-content modal-danger">
+            <h2>⚠️ تأكيد حذف الحساب</h2>
+            <p>هل أنت متأكد من رغبتك في حذف حسابك؟ هذا الإجراء لا يمكن التراجع عنه.</p>
+            <p>سيتم حذف جميع بيانات حسابك والمعاملات المرتبطة به.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">إلغاء</button>
+                <button class="btn btn-danger" onclick="deleteAccount()">حذف الحساب نهائياً</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>
